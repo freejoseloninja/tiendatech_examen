@@ -1,0 +1,20 @@
+{
+  "name": "tienda-tech-cordova",
+  "displayName": "Tienda Tech",
+  "version": "1.0.0",
+  "description": "Contenedor Cordova para la aplicación React Tienda Tech",
+  "main": "index.js",
+  "scripts": {
+    "prepare": "cordova prepare android",
+    "build:debug": "cordova build android",
+    "build:release": "cordova build android --release"
+  },
+  "devDependencies": {
+    "cordova": "^13.0.0",
+    "cordova-android": "^15.0.0"
+  },
+  "cordova": {
+    "platforms": [],
+    "plugins": {}
+  }
+}

@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /consultas/{consultaId} {
+      allow create: if request.resource.data.keys().hasAll(['nombre', 'correo', 'mensaje', 'createdAt'])
+        && request.resource.data.nombre is string
+        && request.resource.data.nombre.size() >= 2
+        && request.resource.data.correo is string
+        && request.resource.data.mensaje is string
+        && request.resource.data.mensaje.size() >= 10;
+      allow read, update, delete: if false;
+    }
+    match /archivos/{archivoId} {
+      allow create: if request.auth != null
+        && request.resource.data.uid == request.auth.uid;
+      allow read: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+      allow update, delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+  }
+}

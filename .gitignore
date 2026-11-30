@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+cordova/node_modules/
+cordova/platforms/
+cordova/plugins/
+cordova/www/
+cordova/build/
+*.keystore
+*.jks
