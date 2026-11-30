@@ -1,6 +1,14 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Perfil de usuario: cada usuario autenticado lee y escribe solo su documento
+    match /usuarios/{userId} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // Formulario de contacto: cualquiera puede crear, nadie puede leer
     match /consultas/{consultaId} {
       allow create: if request.resource.data.keys().hasAll(['nombre', 'correo', 'mensaje', 'createdAt'])
         && request.resource.data.nombre is string
@@ -10,6 +18,8 @@ service cloud.firestore {
         && request.resource.data.mensaje.size() >= 10;
       allow read, update, delete: if false;
     }
+
+    // Archivos subidos: cada usuario accede solo a los suyos
     match /archivos/{archivoId} {
       allow create: if request.auth != null
         && request.resource.data.uid == request.auth.uid;
