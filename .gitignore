@@ -12,3 +12,4 @@ cordova/www/
 cordova/build/
 *.keystore
 *.jks
+cordova/build.json
